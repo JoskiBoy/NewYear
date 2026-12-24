@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Новогодние поездки из Курска</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E❄️%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#F3F7FA;--surface:#FFFFFF;--text:#14263F;--muted:#4E6379;--line:#C3D3E0;
+  --btn:#14263F;--btn-text:#FFFFFF;--stub:#14263F;--stub-text:#F3F7FA;--lantern:#F2A93B;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0F1C2E;--surface:#172A42;--text:#EAF1F7;--muted:#A3B6C8;--line:#2D4764;
+    --btn:#F2A93B;--btn-text:#14263F;--stub:#F2A93B;--stub-text:#14263F;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0F1C2E;--surface:#172A42;--text:#EAF1F7;--muted:#A3B6C8;--line:#2D4764;
+  --btn:#F2A93B;--btn-text:#14263F;--stub:#F2A93B;--stub-text:#14263F;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.55 var(--sans)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--lantern);outline-offset:2px}
+
+header.hero{padding:64px 0 40px}
+.hero h1{font:700 clamp(2.4rem,7vw,4.6rem)/1.05 var(--serif);margin:0 0 18px;max-width:14ch}
+.hero p{max-width:52ch;color:var(--muted);margin:0 0 26px;font-size:1.1rem}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;border:2px solid var(--btn);background:var(--btn);color:var(--btn-text);font:700 1rem var(--sans);padding:12px 22px;border-radius:999px;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--text);border-color:var(--text)}
+
+section{padding:36px 0}
+section h2{font:700 clamp(1.8rem,4vw,2.5rem)/1.15 var(--serif);margin:0 0 6px}
+.lead{color:var(--muted);margin:0 0 24px;max-width:60ch}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,470px),1fr));gap:22px}
+.ticket{display:grid;grid-template-columns:96px 1fr;background:var(--surface);border:1px solid var(--line);border-radius:14px;position:relative;overflow:hidden}
+.stub{background:var(--stub);color:var(--stub-text);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px 6px;text-align:center;position:relative}
+.stub .pre{font-size:.85rem}
+.stub .d{font:700 2.6rem/1 var(--serif)}
+.stub .m{font-size:1rem;font-weight:500}
+.stub::after{content:"";position:absolute;right:0;top:10px;bottom:10px;border-right:2px dashed var(--bg);opacity:.9}
+.body{padding:18px 20px 18px 22px;display:flex;flex-direction:column;gap:10px}
+.body h3{font:700 1.35rem/1.2 var(--serif);margin:0}
+.where{margin:0;color:var(--muted);font-size:.95rem}
+.body ul{margin:0;padding-left:1.1em;font-size:.97rem}
+.body li{margin:2px 0}
+.inc{margin:0;font-size:.9rem;color:var(--muted)}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:auto;padding-top:8px;border-top:1px dashed var(--line)}
+.price{font:700 1.5rem var(--serif)}
+.price small{display:block;font:400 .8rem var(--sans);color:var(--muted)}
+.note{margin:18px 0 0;color:var(--muted);font-size:.95rem}
+
+form{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;display:grid;gap:16px;max-width:640px}
+label{display:grid;gap:6px;font-weight:500;font-size:.95rem}
+input,select,textarea{font:400 1rem var(--sans);color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px;width:100%}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:520px){.row{grid-template-columns:1fr}.ticket{grid-template-columns:80px 1fr}.stub .d{font-size:2.1rem}}
+#result{display:none;max-width:640px;margin-top:20px;padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+#result pre{white-space:pre-wrap;font:400 .95rem/1.5 var(--sans);margin:0 0 14px;color:var(--muted)}
+footer{padding:32px 0 48px;color:var(--muted);font-size:.95rem;border-top:1px solid var(--line);margin-top:24px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <h1>Новогодние поездки из Курска</h1>
+    <p>Однодневные программы для детей и путешествия для взрослых: с 15 декабря по 5 января. Выезд на автобусе, с сопровождающим, всё включено в стоимость.</p>
+    <div class="btns">
+      <a class="btn" href="#kids">Поездки для детей</a>
+      <a class="btn ghost" href="#adults">Для взрослых</a>
+    </div>
+  </header>
+
+  <section id="kids">
+    <h2>ДЕТЯМ</h2>
+    <p class="lead">Сказочные резиденции, мастер-классы и подарок каждому ребёнку.</p>
+    <div class="grid" id="kidsGrid"></div>
+    <p class="note">Поездки с 15 декабря состоятся при группе от 30 человек. К группе можно присоединиться индивидуально.</p>
+  </section>
+
+  <section id="adults">
+    <h2>Взрослым</h2>
+    <p class="lead">Дворцы, театрализованные экскурсии и новогоднее настроение на несколько часов или на пару дней.</p>
+    <div class="grid" id="adultsGrid"></div>
+  </section>
+
+  <section id="book">
+    <h2>Записаться в поездку</h2>
+    <p class="lead">Заполните форму: мы подготовим сообщение для Telegram, останется отправить его. Оплату и свободные места подтвердит организатор.</p>
+    <form id="bookForm" novalidate>
+      <label>Поездка
+        <select id="tour" required></select>
+      </label>
+      <div class="row">
+        <label>Ваше имя
+          <input id="name" autocomplete="name" required>
+        </label>
+        <label>Телефон
+          <input id="phone" type="tel" autocomplete="tel" placeholder="+7" required>
+        </label>
+      </div>
+      <label>Сколько человек едет
+        <input id="count" type="number" min="1" max="50" value="1">
+      </label>
+      <p id="calc" class="inc" aria-live="polite"></p>
+      <label>Комментарий
+        <textarea id="comment" rows="3" placeholder="Возраст ребёнка, пожелания"></textarea>
+      </label>
+      <button class="btn" type="submit">Подготовить заявку</button>
+      <p id="error" role="alert" style="margin:0;color:#C0392B"></p>
+    </form>
+    <div id="result" aria-live="polite">
+      <pre id="msg"></pre>
+      <div class="btns">
+        <a class="btn" id="tg" href="#" target="_blank" rel="noopener">Открыть Telegram</a>
+        <button class="btn ghost" type="button" id="copy">Скопировать текст</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div>Организатор: <span id="org"></span></div>
+    <div>Telegram: <a id="tgLink" href="#" target="_blank" rel="noopener"></a>, телефон: <span id="tel"></span></div>
+    <div>Мы в соцсетях: <a href="https://vk.ru/public_guide_in_kursk" target="_blank" rel="noopener">ВКонтакте</a>, <a href="https://max.ru/u/f9LHodD0cOJmVdllvstL07bEHYkvqoG_CyirTB_k_8vnUVp1BJkhvd8yGTc" target="_blank" rel="noopener">Макс</a></div>
+  </footer>
+</div>
+
+<script>
+// Контакты организатора.
+var CONTACT = { org: "Экскурсовод в Курске — Екатерина Мирошникова", tg: "kate_rinka_mir", phone: "+7 950 877-67-05" };
+
+// Процент предоплаты и ссылки на оплату для каждой поездки (вставьте ссылки из платёжного сервиса).
+var PREPAY_PERCENT = 30;
+var PAY_LINKS = { k1:"", k2:"", k3:"", k4:"", k5:"", a1:"", a2:"" };
+
+var TOURS = [
+  { id:"k1", kids:true, pre:"с", d:"15", m:"дек", title:"Лесная резиденция Деда Мороза Черноземья", where:"Парк Нелжа. Возраст 7–15 лет.", price:6500,
+    items:["Театрализованная программа в Сказочном Лесу","Избушка Бабы Яги и Логово Злодея","Встреча с Дедом Морозом Черноземья","Чаепитие со сладостями у самовара","Мастер-класс по росписи имбирного пряника","Подарок каждому ребёнку"],
+    inc:"Включено: проезд, сопровождение, вся программа в парке." },
+  { id:"k2", kids:true, pre:"с", d:"15", m:"дек", title:"Новогодние приключения в «Лепоте»", where:"Возраст 7–13 лет.", price:5000,
+    items:["Общение с животными: козы, кролики, куры, олень, котики","Праздничное чаепитие и кулинарный мастер-класс","Игры, соревнования и зимние забавы","Фотозоны с символом наступающего года","Сладкий подарок каждому ребёнку"],
+    inc:"Включено: проезд, сопровождение, праздничная программа." },
+  { id:"k3", kids:true, pre:"с", d:"15", m:"дек", title:"Орловская резиденция Деда Мороза", where:"Возраст 5–12 лет.", price:5000,
+    items:["Полное погружение в волшебную сказку","Мастер-класс с героями: делаем новогоднюю игрушку","Волшебный фокус от Деда Мороза","Серебряная дискотека и чаепитие с героями","Подарок каждому ребёнку"],
+    inc:"Включено: проезд, сопровождение, праздничная программа." },
+  { id:"k4", kids:true, d:"25", m:"дек", title:"«Хроники застывшего времени»", where:"Резиденция Деда Мороза в Нелже, Воронежская область. Возраст 10+.", price:6500, from:false,
+    items:["Приключенческая история в лесу, герои и злодей","6 локаций: крутим колесо времени, чтобы спасти Новый год","Встреча с Дедом Мороза Черноземья и подарки","Чаепитие со сладостями"],
+    inc:"Если родители не участвуют в программе, оплата только за проезд: 3 500 ₽." },
+  { id:"k5", kids:true, d:"27", m:"дек", title:"«Снежная королева» в Орловской резиденции", where:"Выезд в 12:00, возвращение около 20:00. Возраст 5–12 лет.", price:5000,
+    items:["Полное погружение в волшебную сказку","Мастер-класс с героями: создаём новогоднюю игрушку","Волшебный фокус, серебряная дискотека, чаепитие","Подарок каждому ребёнку от Деда Мороза"],
+    inc:"Включено: проезд, сопровождение, программа. Количество мест ограничено." },
+  { id:"a1", d:"26", m:"дек", title:"«Новогодняя сказка у принцессы»", where:"Рамонь, Воронежская область. Суббота, выезд в 11:00, возвращение не ранее 23:00.", price:7000,
+    items:["Программа во дворце Ольденбургских: тайны, кулинарное состязание, сладкий подарок","Обед в кафе","Театрализованная программа в музее русской бани: спектакль, мастер-класс «ёлочный фунтик», чаепитие"],
+    inc:"Включено: трансфер на большом автобусе, сопровождение, программы, обед." },
+  { id:"a2", d:"3", m:"янв", title:"Ярославль и Рыбинск", where:"Выезд 3 января в 18:00, возвращение 5 января около 9:00.", price:11000,
+    items:["Обзорная экскурсия по Ярославлю","Шоколадный дом с мастер-классом и дегустацией","Театрализованная экскурсия в Рыбинске и шествие с фонарщиком","Обед и свободное время"],
+    inc:"Включено: трансфер на большом автобусе, сопровождение, экскурсии, обед, памятный сувенир." }
+];
+
+function money(n){ return n.toLocaleString("ru-RU") + " ₽"; }
+
+function ticketHTML(t){
+  var pre = t.pre ? '<span class="pre">' + t.pre + '</span>' : '';
+  var lis = t.items.map(function(x){ return "<li>" + x + "</li>"; }).join("");
+  var from = t.pre ? "<small>за ребёнка</small>" : (t.kids ? "<small>за ребёнка</small>" : "<small>с человека</small>");
+  var prepay = Math.round(t.price * PREPAY_PERCENT / 100);
+  var payBtn = PAY_LINKS[t.id] ? '<a class="btn ghost" href="' + PAY_LINKS[t.id] + '" target="_blank" rel="noopener">Внести предоплату ' + money(prepay) + '</a>' : "";
+  return '<article class="ticket"><div class="stub">' + pre + '<span class="d">' + t.d + '</span><span class="m">' + t.m + '</span></div>' +
+    '<div class="body"><h3>' + t.title + '</h3><p class="where">' + t.where + '</p><ul>' + lis + '</ul><p class="inc">' + t.inc + '</p>' +
+    '<p class="inc">Предоплата ' + PREPAY_PERCENT + '%: ' + money(prepay) + ', остаток ' + money(t.price - prepay) + ' вносится до поездки.</p>' +
+    '<div class="foot"><span class="price">' + money(t.price) + from + '</span>' +
+    '<div class="btns"><button class="btn" type="button" data-id="' + t.id + '">Записаться</button>' + payBtn + '</div></div></div></article>';
+}
+
+function dateLabel(t){ return (t.pre ? t.pre + " " : "") + t.d + " " + t.m; }
+
+document.getElementById("kidsGrid").innerHTML = TOURS.filter(function(t){ return t.kids; }).map(ticketHTML).join("");
+document.getElementById("adultsGrid").innerHTML = TOURS.filter(function(t){ return !t.kids; }).map(ticketHTML).join("");
+
+var sel = document.getElementById("tour");
+sel.innerHTML = TOURS.map(function(t){
+  return '<option value="' + t.id + '">' + t.title + " (" + dateLabel(t) + ")</option>";
+}).join("");
+
+document.addEventListener("click", function(e){
+  var b = e.target.closest("button[data-id]");
+  if(!b) return;
+  sel.value = b.getAttribute("data-id");
+  updateCalc();
+  document.getElementById("book").scrollIntoView();
+  document.getElementById("name").focus({ preventScroll:true });
+});
+
+document.getElementById("org").textContent = CONTACT.org;
+document.getElementById("tel").textContent = CONTACT.phone;
+var tgl = document.getElementById("tgLink");
+tgl.textContent = "@" + CONTACT.tg;
+tgl.href = "https://t.me/" + CONTACT.tg;
+
+function updateCalc(){
+  var t = TOURS.filter(function(x){ return x.id === sel.value; })[0];
+  var n = Math.max(1, parseInt(document.getElementById("count").value, 10) || 1);
+  var total = t.price * n;
+  var pay = Math.round(total * PREPAY_PERCENT / 100);
+  document.getElementById("calc").textContent = "Стоимость: " + money(total) + ". Предоплата " + PREPAY_PERCENT + "% сейчас: " + money(pay) + ", остаток " + money(total - pay) + " до поездки.";
+}
+sel.addEventListener("change", updateCalc);
+document.getElementById("count").addEventListener("input", updateCalc);
+updateCalc();
+
+var lastText = "";
+document.getElementById("bookForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var name = document.getElementById("name").value.trim();
+  var phone = document.getElementById("phone").value.trim();
+  var err = document.getElementById("error");
+  if(!name || !phone){ err.textContent = "Укажите имя и телефон, чтобы организатор мог с вами связаться."; return; }
+  err.textContent = "";
+  var t = TOURS.filter(function(x){ return x.id === sel.value; })[0];
+  var comment = document.getElementById("comment").value.trim();
+  lastText = "Здравствуйте! Хочу записаться в поездку «" + t.title + "» (" + dateLabel(t) + ").\n" +
+    "Участников: " + (document.getElementById("count").value || 1) + ".\n" +
+    document.getElementById("calc").textContent + "\n" +
+    "Имя: " + name + ".\nТелефон: " + phone + "." + (comment ? "\nКомментарий: " + comment : "");
+  document.getElementById("msg").textContent = lastText;
+  document.getElementById("tg").href = "https://t.me/" + CONTACT.tg + "?text=" + encodeURIComponent(lastText);
+  var r = document.getElementById("result");
+  r.style.display = "block";
+  r.scrollIntoView();
+});
+
+document.getElementById("copy").addEventListener("click", function(){
+  var btn = this;
+  try{
+    navigator.clipboard.writeText(lastText).then(function(){ btn.textContent = "Скопировано"; });
+  }catch(e){ btn.textContent = "Выделите текст и скопируйте вручную"; }
+});
+</script>
+</body>
+</html>
